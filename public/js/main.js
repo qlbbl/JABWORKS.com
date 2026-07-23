@@ -51,7 +51,7 @@ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
+  entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
       setTimeout(() => entry.target.classList.add('visible'), 80);
       observer.unobserve(entry.target);
@@ -95,17 +95,11 @@ function renderLightbox() {
   } else {
     content.innerHTML = `<div class="lb-placeholder">
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      <span>Photo Coming Soon</span>
+      <span style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;">Photo Coming Soon</span>
     </div>`;
     caption.textContent = `Photo ${currentIndex + 1} of ${items.length}`;
   }
 }
-
-galleryItems().forEach(item => item.addEventListener('click', () => openLightbox(item)));
-document.getElementById('lightbox').addEventListener('click', closeLightbox);
-document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-document.getElementById('lightbox-prev').addEventListener('click', (e) => { e.stopPropagation(); shiftLightbox(-1); });
-document.getElementById('lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); shiftLightbox(1); });
 
 document.addEventListener('keydown', (e) => {
   const lb = document.getElementById('lightbox');
@@ -114,8 +108,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') shiftLightbox(-1);
   if (e.key === 'ArrowRight') shiftLightbox(1);
 });
-
-// Contact form
 function handleSubmit(e) {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
@@ -125,8 +117,7 @@ function handleSubmit(e) {
   setTimeout(() => {
     btn.textContent = 'Message Sent';
     msg.textContent = 'Thank you — we\'ll be in touch soon.';
-    msg.classList.add('visible');
+    msg.style.display = 'block';
     e.target.reset();
   }, 1200);
 }
-document.getElementById('contactForm').addEventListener('submit', handleSubmit);
