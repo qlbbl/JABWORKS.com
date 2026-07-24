@@ -5,6 +5,7 @@
     --deep: #0b1829;
     --surface: #101f35;
     --gold: #4a78c4;
+    --pink: #fc72f6;
     --gold-light: #6f9ad8;
     --gold-muted: #2e5299;
     --cream: #e8edf7;
@@ -88,7 +89,7 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--black);
-    background: #fc72f6;
+    background: var(--pink);
     padding: 0.6rem 1.6rem;
     text-decoration: none;
     transition: background 0.25s, transform 0.2s;
@@ -981,7 +982,7 @@
     align-self: flex-start;
     margin-top: 0.5rem;
   }
-  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .form-submit:hover { background: var(--pink); transform: translateY(-2px); }
 
   /* ── FOOTER ── */
   footer {
