@@ -45,8 +45,12 @@ const toggle = document.getElementById('navToggle');
 const links = document.getElementById('navLinks');
 toggle.addEventListener('click', () => {
   links.classList.toggle('open');
+  navbar.classList.toggle('menu-open', links.classList.contains('open'));
 });
-links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open');
+  navbar.classList.remove('menu-open');
+}));
 
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
