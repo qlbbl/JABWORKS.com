@@ -108,6 +108,69 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') shiftLightbox(-1);
   if (e.key === 'ArrowRight') shiftLightbox(1);
 });
+
+// Gallery carousel
+(function() {
+  const carousel = document.getElementById('galleryCarousel');
+  if (!carousel) return;
+  const slides = Array.from(carousel.querySelectorAll('.gallery-item'));
+  const captionEl = document.getElementById('galleryCaption');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  let slideIndex = 0;
+  let timer = null;
+
+  function render() {
+    slides.forEach((slide, i) => {
+      slide.classList.remove('is-active', 'is-prev', 'is-next');
+      const offset = (i - slideIndex + slides.length) % slides.length;
+      if (offset === 0) slide.classList.add('is-active');
+      else if (offset === 1) slide.classList.add('is-next');
+      else if (offset === slides.length - 1) slide.classList.add('is-prev');
+    });
+    const img = slides[slideIndex].querySelector('img');
+    if (captionEl && img) captionEl.textContent = img.alt || '';
+  }
+
+  function goTo(i) {
+    slideIndex = (i + slides.length) % slides.length;
+    render();
+  }
+
+  function start() {
+    timer = setInterval(() => goTo(slideIndex + 1), 4000);
+  }
+  function stop() {
+    clearInterval(timer);
+  }
+  function restart() {
+    stop();
+    start();
+  }
+
+  prevBtn.addEventListener('click', () => { goTo(slideIndex - 1); restart(); });
+  nextBtn.addEventListener('click', () => { goTo(slideIndex + 1); restart(); });
+
+  slides.forEach(slide => {
+    slide.addEventListener('click', () => {
+      if (slide.classList.contains('is-active')) {
+        openLightbox(slide);
+      } else if (slide.classList.contains('is-prev')) {
+        goTo(slideIndex - 1);
+        restart();
+      } else if (slide.classList.contains('is-next')) {
+        goTo(slideIndex + 1);
+        restart();
+      }
+    });
+  });
+
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+
+  render();
+  start();
+})();
 function handleSubmit(e) {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
