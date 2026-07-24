@@ -472,6 +472,8 @@
     border: 1px solid var(--border);
     background: var(--black);
     overflow: hidden;
+    text-decoration: none;
+    color: inherit;
     transition: border-color 0.3s, transform 0.3s;
   }
   .fb-card:hover {
@@ -521,9 +523,12 @@
     margin-top: 0.5rem;
   }
   .fc-card {
+    display: block;
     border: 1px solid var(--border);
     background: var(--deep);
     overflow: hidden;
+    text-decoration: none;
+    color: inherit;
     transition: border-color 0.3s, transform 0.3s;
   }
   .fc-card:hover {
