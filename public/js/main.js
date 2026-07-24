@@ -173,14 +173,33 @@ document.addEventListener('keydown', (e) => {
 })();
 function handleSubmit(e) {
   e.preventDefault();
+  const form = e.target;
   const btn = document.getElementById('submitBtn');
   const msg = document.getElementById('formMsg');
   btn.textContent = 'Sending…';
   btn.disabled = true;
-  setTimeout(() => {
-    btn.textContent = 'Message Sent';
-    msg.textContent = 'Thank you — we\'ll be in touch soon.';
-    msg.style.display = 'block';
-    e.target.reset();
-  }, 1200);
+  msg.classList.remove('visible', 'error');
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: new FormData(form)
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        btn.textContent = 'Message Sent';
+        msg.textContent = 'Thank you — we\'ll be in touch soon.';
+        msg.classList.add('visible');
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Submission failed');
+      }
+    })
+    .catch(() => {
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
+      msg.textContent = 'Something went wrong — please email us directly at rentals@jabworks.com.';
+      msg.classList.add('visible', 'error');
+    });
 }
